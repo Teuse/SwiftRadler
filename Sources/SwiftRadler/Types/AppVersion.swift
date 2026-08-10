@@ -44,17 +44,12 @@ public struct AppVersion: Codable, Equatable {
          return lhs.major < rhs.major
       } else if lhs.minor != rhs.minor {
          return lhs.minor < rhs.minor
-      } else if let lhsPatch = lhs.patch, let rhsPatch = rhs.patch, lhsPatch != rhsPatch {
-         return lhsPatch < rhsPatch
       }
-      return false
+
+      return (lhs.patch ?? 0) < (rhs.patch ?? 0)
    }
    
    public static func > (lhs: AppVersion, rhs: AppVersion) -> Bool {
-      if lhs == rhs {
-         return false
-      }
-      return !(lhs < rhs)
+      return rhs < lhs
    }
 }
-

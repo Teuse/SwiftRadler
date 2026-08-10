@@ -96,7 +96,8 @@ struct AppVersionComparableTests {
       let two = AppVersion(major: 3, minor: 3)
       #expect(two < AppVersion(major: 4, minor: 2, patch: 3))
       #expect(two < AppVersion(major: 3, minor: 4, patch: 3))
-      #expect(!(two < AppVersion(major: 3, minor: 3, patch: 3)))
+      #expect(two < AppVersion(major: 3, minor: 3, patch: 3))
+      #expect(!(two > AppVersion(major: 3, minor: 3, patch: 3)))
       #expect(two > AppVersion(major: 2, minor: 3, patch: 3))
       #expect(two > AppVersion(major: 3, minor: 2, patch: 3))
       
@@ -104,8 +105,20 @@ struct AppVersionComparableTests {
       #expect(three < AppVersion(major: 4, minor: 2))
       #expect(three < AppVersion(major: 3, minor: 4))
       #expect(!(three < AppVersion(major: 3, minor: 3)))
+      #expect(three > AppVersion(major: 3, minor: 3))
       #expect(three > AppVersion(major: 2, minor: 3))
       #expect(three > AppVersion(major: 3, minor: 2))
+   }
+
+   @Test("Missing patch is ordered like patch zero")
+   func missingPatchIsZero() {
+      let two = AppVersion(major: 3, minor: 3)
+      let zeroPatch = AppVersion(major: 3, minor: 3, patch: 0)
+
+      #expect(!(two < zeroPatch))
+      #expect(!(two > zeroPatch))
+      #expect(!(zeroPatch < two))
+      #expect(!(zeroPatch > two))
    }
 }
 
@@ -120,4 +133,3 @@ struct AppVersionRoundTripTests {
       #expect(parsed == original)
    }
 }
-
